@@ -296,6 +296,13 @@
 
     .work-accordion-inner {
       overflow: hidden;
+      visibility: hidden;
+      transition: visibility 0s linear var(--dur-med);
+    }
+
+    .work-accordion[data-open="true"] .work-accordion-inner {
+      visibility: visible;
+      transition-delay: 0s;
     }
 
     .work-plus-v {
@@ -450,10 +457,14 @@
       }
       .work-trigger,
       .work-accordion,
+      .work-accordion-inner,
       .work-plus-v,
       .contact-email-link::after,
       [data-magnetic] {
         transition: none !important;
+      }
+      .work-row:hover .work-trigger {
+        transform: none !important;
       }
       .work-preview-layer,
       .custom-cursor {
@@ -544,7 +555,7 @@
         <a href="#about" class="py-1 hover:text-[var(--accent)]">About</a>
         <a href="#experience" class="py-1 hover:text-[var(--accent)]">Experience</a>
         <a href="#contact" class="py-1 hover:text-[var(--accent)]">Contact</a>
-        <a href="CV_ID.pdf" download class="py-1 text-[var(--accent)]">Download CV</a>
+        <a href="CV_ID.pdf" download class="sm:hidden py-1 text-[var(--ink)] hover:text-[var(--accent)]">Download CV</a>
       </nav>
     </div>
   </header>
