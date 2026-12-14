@@ -1,336 +1,1041 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./Assets/image/logo.png">
-    <title>Portofolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.compat.css" />
-    <link rel="stylesheet" href="./Assets/lib/fontawesome-free/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="./Assets/css/index.css">
-    <!-- costom css -->
-    <style>
-        html::-webkit-scrollbar {
-            display: none;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rafie Aydin Ihsan (Yuhnpa) — Backend &amp; Full-Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Rafie Aydin Ihsan (Yuhnpa), a Software Engineering graduate from Telkom University building backend systems and full-stack applications in Depok, Indonesia.">
+  <meta id="theme-color-meta" name="theme-color" content="#FAFAFA">
 
-        html {
-            -ms-overflow-style: none;
-        }
-    </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        clifford: '#da373d',
-                    },
-                    width: {
-                        '128': '35rem',
-                        "45px": '35rem',
-                        '153px': "1536px"
-                    },
-                    height: {
-                        '128': '45rem',
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Canonical & Open Graph (absolute URLs on rafieaydin.github.io) -->
+  <link rel="canonical" href="https://rafieaydin.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rafieaydin.github.io/">
+  <meta property="og:title" content="Rafie Aydin Ihsan (Yuhnpa) — Backend &amp; Full-Stack Software Engineer">
+  <meta property="og:description" content="Backend and full-stack engineering work by Rafie Aydin Ihsan (Yuhnpa), Telkom University Software Engineering graduate based in Depok, Indonesia.">
+  <meta property="og:image" content="https://rafieaydin.github.io/Assets/image/portfolio-share.jpeg">
+  <meta property="og:image:alt" content="Rafie Aydin Ihsan — Backend &amp; Full-Stack Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rafie Aydin Ihsan (Yuhnpa) — Backend &amp; Full-Stack Software Engineer">
+  <meta name="twitter:description" content="Backend systems, Laravel, Go, Frappe HRMS, and full-stack applications.">
+  <meta name="twitter:image" content="https://rafieaydin.github.io/Assets/image/portfolio-share.jpeg">
 
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23111113'/%3E%3Ctext x='12' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23FAFAFA'%3ER%3C/text%3E%3Ccircle cx='48' cy='42' r='6' fill='%23FF4A1C'/%3E%3C/svg%3E">
+
+  <!-- No-flash theme initialization -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved ? saved === 'dark' : prefersDark;
+        var meta = document.getElementById('theme-color-meta');
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          if (meta) meta.setAttribute('content', '#0B0B0D');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          if (meta) meta.setAttribute('content', '#FAFAFA');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Instrument Serif, Geist, Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Geist"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Design System Variables — Refined Monochrome + Single Accent (#FF4A1C)
+       ========================================================================== */
+    :root {
+      --bg: #FAFAFA;
+      --surface: #F2F2F4;
+      --ink: #111113;
+      --muted: #5C5C64;
+      --border: rgba(17, 17, 19, 0.14);
+      --accent: #FF4A1C;
+      --accent-ink: #FFFFFF;
+
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --radius: 2px;
+      --radius-max: 4px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --container-max: 90rem;
+      --section-pad: clamp(4.5rem, 9vw, 8.5rem);
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast: 400ms;
+      --dur-med: 600ms;
+      --dur-slow: 800ms;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0B0D;
+      --surface: #141417;
+      --ink: #F4F4F6;
+      --muted: #92929C;
+      --border: rgba(244, 244, 246, 0.14);
+    }
+
+    /* Base & Typography */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    .container-editorial {
+      width: min(100% - (var(--gutter) * 2), var(--container-max));
+      margin-inline: auto;
+    }
+
+    .hairline-t { border-top: 1px solid var(--border); }
+    .hairline-b { border-bottom: 1px solid var(--border); }
+    .hairline-l { border-left: 1px solid var(--border); }
+    .hairline-r { border-right: 1px solid var(--border); }
+    .hairline-all { border: 1px solid var(--border); }
+
+    /* Subtle Film-Grain Overlay (SVG feTurbulence, ~3.5% opacity) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      mix-blend-mode: multiply;
+    }
+
+    [data-theme="dark"] .film-grain {
+      opacity: 0.045;
+      mix-blend-mode: screen;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: var(--gutter);
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.5rem 0.875rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border-radius: var(--radius);
+      transition: top 150ms ease;
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    /* Top Bar Nav Scroll Strip on Mobile */
+    .nav-strip {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Theme Toggle Icon Visibility */
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero Display Scale */
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 12vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      font-weight: 400;
+    }
+
+    .reveal-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .reveal-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Pulsing Availability Dot */
+    .status-dot {
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      animation: pulse-ring 2.2s var(--ease-editorial) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    /* Stack Marquee */
+    .marquee-viewport {
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marquee-scroll 34s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track,
+    .marquee-viewport:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Selected Work Editorial List & Accordion */
+    .work-row {
+      position: relative;
+      transition: background-color var(--dur-fast) var(--ease-editorial);
+    }
+
+    .work-trigger {
+      transition: transform var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .work-row:hover .work-trigger {
+        transform: translateX(0.65rem);
+      }
+      .work-row:hover .work-index,
+      .work-row:hover .work-title {
+        color: var(--accent);
+      }
+    }
+
+    .work-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-med) var(--ease-editorial);
+    }
+
+    .work-accordion[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+
+    .work-accordion-inner {
+      overflow: hidden;
+    }
+
+    .work-plus-v {
+      transition: transform var(--dur-fast) var(--ease-editorial), opacity var(--dur-fast) var(--ease-editorial);
+      transform-origin: center;
+    }
+
+    .work-trigger[aria-expanded="true"] .work-plus-v {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+
+    /* Cursor-Follow Project Preview Panel (desktop fine-pointer only) */
+    .work-preview-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 310px;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) scale(0.96);
+      transition: opacity 280ms var(--ease-editorial);
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .work-preview-layer {
+        display: block;
+      }
+    }
+
+    .work-preview-layer.is-active {
+      opacity: 1;
+    }
+
+    .work-preview-card {
+      display: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-max);
+      padding: 1rem;
+    }
+
+    .work-preview-card.is-visible {
+      display: block;
+    }
+
+    /* About Word Reveal */
+    .about-word {
+      display: inline;
+      opacity: 0.2;
+    }
+
+    /* Contact Giant Email Underline */
+    .contact-email-link {
+      position: relative;
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 7.6vw, 7.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      word-break: break-word;
+      transition: color var(--dur-fast) var(--ease-editorial);
+    }
+
+    .contact-email-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.06em;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--dur-med) var(--ease-editorial);
+    }
+
+    .contact-email-link:hover,
+    .contact-email-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .contact-email-link:hover::after,
+    .contact-email-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Custom Cursor (pointer: fine only) */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 9999px;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition:
+        width 260ms var(--ease-editorial),
+        height 260ms var(--ease-editorial),
+        padding 260ms var(--ease-editorial),
+        background-color 260ms var(--ease-editorial),
+        color 260ms var(--ease-editorial),
+        opacity 200ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor {
+        display: inline-flex;
+      }
+    }
+
+    .custom-cursor.is-labeled {
+      height: 28px;
+      padding: 0 11px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .custom-cursor:not(.is-labeled) #custom-cursor-label {
+      display: none;
+    }
+
+    /* Magnetic Transition */
+    [data-magnetic] {
+      transition: transform var(--dur-fast) var(--ease-editorial);
+      will-change: transform;
+    }
+
+    /* Reduced Motion Guard */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .status-dot::after,
+      .marquee-track {
+        animation: none !important;
+      }
+      .work-trigger,
+      .work-accordion,
+      .work-plus-v,
+      .contact-email-link::after,
+      [data-magnetic] {
+        transition: none !important;
+      }
+      .work-preview-layer,
+      .custom-cursor {
+        display: none !important;
+      }
+      .about-word {
+        opacity: 1 !important;
+      }
+    }
+  </style>
 </head>
 
-<body>
-    <div class="intro flex justify-center ">
-        <h1 class="logo-header ">
-            <span class="logo  flex justify-center  align-baseline mt-50">
-                <img src="./Assets/logo2.jpeg" class="rounded-full  w-48" alt="">
-            </span>
-            <span class="desc">
-                <div class="text-white font-bold  mt-10 text-5xl uppercase">
-                    Rafie aydin
-                </div>
-            </span>
+<body id="top" class="font-sans antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Film-Grain SVG Overlay -->
+  <svg class="film-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="editorial-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#editorial-noise)"></rect>
+  </svg>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span id="custom-cursor-label" class="sr-only"></span>
+  </div>
+
+  <!-- ========================================================================
+       1. TOP BAR (Sticky, full-width, 1px bottom border, not a floating pill)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-[var(--bg)] hairline-b">
+    <div class="container-editorial py-3.5 md:py-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+        <!-- Left: Identity -->
+        <a href="#top" class="font-sans text-sm font-medium tracking-tight text-[var(--ink)] hover:text-[var(--accent)] transition-colors">
+          Rafie Aydin <span class="text-[var(--muted)] font-normal">— Software Engineer</span>
+        </a>
+
+        <!-- Center: Live Jakarta Clock (WIB) -->
+        <div class="font-mono text-xs tracking-wider text-[var(--muted)] tabular-nums order-3 md:order-2 w-full md:w-auto flex items-center justify-between md:justify-center gap-4 pt-2 md:pt-0 border-t border-[var(--border)] md:border-t-0">
+          <div class="flex items-center gap-2">
+            <span class="uppercase text-[11px]">Jakarta</span>
+            <time id="wib-clock" datetime="">--:--:-- WIB</time>
+          </div>
+        </div>
+
+        <!-- Right: Nav Links + Download CV + Theme Toggle -->
+        <div class="flex items-center gap-3 md:gap-5 order-2 md:order-3">
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-5 text-sm">
+            <a href="#work" class="hover:text-[var(--accent)] transition-colors">Work</a>
+            <a href="#about" class="hover:text-[var(--accent)] transition-colors">About</a>
+            <a href="#experience" class="hover:text-[var(--accent)] transition-colors">Experience</a>
+            <a href="#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a>
+          </nav>
+
+          <a href="CV_ID.pdf" download
+             data-magnetic
+             data-cursor="CV"
+             class="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider px-3 py-1.5 hairline-all rounded-[2px] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+            <span>Download CV</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v8.25m0 0L4.5 7.25M8 10.75l3.5-3.5M3 13.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </a>
+
+          <button id="theme-toggle"
+                  type="button"
+                  data-magnetic
+                  data-cursor="Toggle"
+                  aria-label="Toggle color theme"
+                  aria-pressed="false"
+                  class="inline-flex items-center justify-center w-9 h-9 hairline-all rounded-[2px] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Horizontal Nav Strip (hamburger-free) -->
+      <nav aria-label="Mobile navigation" class="md:hidden nav-strip flex items-center gap-5 overflow-x-auto pt-2.5 mt-2.5 hairline-t text-xs font-mono uppercase tracking-wider whitespace-nowrap">
+        <a href="#work" class="py-1 hover:text-[var(--accent)]">Work</a>
+        <a href="#about" class="py-1 hover:text-[var(--accent)]">About</a>
+        <a href="#experience" class="py-1 hover:text-[var(--accent)]">Experience</a>
+        <a href="#contact" class="py-1 hover:text-[var(--accent)]">Contact</a>
+        <a href="CV_ID.pdf" download class="py-1 text-[var(--accent)]">Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ======================================================================
+         2. HERO
+         ====================================================================== -->
+    <section aria-labelledby="hero-heading" class="pt-12 pb-10 md:pt-20 md:pb-14">
+      <div class="container-editorial">
+        <h1 id="hero-heading" class="hero-display text-[var(--ink)]">
+          <span class="reveal-line"><span class="reveal-inner">Rafie Aydin Ihsan</span></span>
+          <span class="reveal-line"><span class="reveal-inner">a.k.a. <em class="italic text-[var(--accent)]">Yuhnpa</em></span></span>
         </h1>
-    </div>
-    <!-- This example requires Tailwind CSS v2.0+ -->
 
-    <nav class="bg-white border-white-200 px-2 sm:px-4 py-2.5 rounded  md:mb-2 home">
-        <div class="flex justify-center">
-            <img src="./Assets/logo2.jpeg" class="rounded-full w-28" alt="">
-        </div>
-        <div class="container flex flex-wrap justify-center mt-6 items-center mx-auto">
-
-            <div class="block md:w-auto" id="navbar-default">
-                <ul
-                    class="flex flex-row space-x-8 mt-0 text-sm font-medium border-0 bg-white ">
-                    <li>
-                        <a href="#home"
-                            class="text-xl md:text-2xl hover:text-zinc-600 rounded bg-transparent text-stone-600 p-0 "
-                            aria-current="page">Home</a>
-                    </li>
-                    <li>
-                        <a href="#timeline"
-                            class="text-xl md:text-2xl   hover:bg-transparent border-0 hover:text-zinc-600 p-0">Work</a>
-                    </li>
-                    <li>
-                        <a href="#project"
-                            class="text-xl md:text-2xl   hover:bg-transparent border-0 hover:text-zinc-600 p-0">Project</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <!--  -->
-    <!-- This example requires Tailwind CSS v2.0+ -->
-    <!-- <div class="bg-white flex flex-wrap justify-center"> -->
-    <div class="container mx-auto mt-12  h-3/4 md:block hidden" id="home">
-        <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-4 flex justify-center md:h-128 ">
-            <div class="px-2 flex justify-center inline ">
-                <img src="./Assets/image3.jpeg" class="md:inline hidden h-3/4 inline w-128   m-0"
-                    style="object-fit: cover;" alt="">
-            </div>
-            <div class="md:my-52 sm:my-20 ml-6 md:ml-0">
-                <div class="text-left md:text-5xl text-4xl  md:inline-block hidden  fw-bold font-bold text-zinc-800 uppercase md:mr-20 name">
-                    <span class="text-zinx-700">Hello </span>, im rafie</div>
-                <div class="text-left text-2xl w-4/5 mt-4  desc_name">
-                    I`m from, Indonesia. My passion is a Backend developer. If you want to hire me or doing some open
-                    souce project please don't hestitate to contact me.
-                </div>
-                <div class="flex  mt-4 md:mr-20 logo_media">
-                    <a href="https://www.instagram.com/dep.loop">
-                        <i class="fab  fa-instagram text-5xl"></i>
-                    </a>
-                    <a href="https://www.facebook.com/yuhnpa">
-                        <i class="fab fa-facebook text-5xl ml-3"></i>
-                    </a>
-                    <a href="https://github.com/Rafieaydin">
-                        <i class="fab fa-github text-5xl ml-3"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rafie-aydin-4a3151210/">
-                        <i class="fab fa-linkedin text-5xl ml-3"></i>
-                    </a>
-                </div>
-            </div>
-            <div>
-
-            </div>
-        </div>
-    </div>
-    <div class="container mx-auto mt-12  h-3/4 block md:hidden" >
-        <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-4 flex justify-center md:h-128 ">
-            <div class="px-2 flex justify-center inline ">
-                <img src="./Assets/image3.jpeg" class="md:inline hidden h-3/4 inline w-128   m-0"
-                    style="object-fit: cover;" alt="">
-            </div>
-            <div class="md:my-52 sm:my-20 ml-6 md:ml-0">
-                <div class="text-left md:text-5xl text-4xl  fw-bold font-bold text-zinc-800 uppercase md:mr-20 name_m">
-                    <span class="text-zinx-700">Hello </span>, im rafie</div>
-                <div class="text-left text-2xl w-4/5 mt-4  desc_names">
-                    I`m from, Indonesia. My passion is a Backend developer. If you want to hire me or doing some open
-                    souce project please don't hestitate to contact me.
-                </div>
-                <div class="flex  mt-4 md:mr-20 logo_media">
-                    <a href="https://www.instagram.com/dep.loop">
-                        <i class="fab  fa-instagram text-5xl"></i>
-                    </a>
-                    <a href="https://www.facebook.com/yuhnpa">
-                        <i class="fab fa-facebook text-5xl ml-3"></i>
-                    </a>
-                    <a href="https://github.com/Rafieaydin">
-                        <i class="fab fa-github text-5xl ml-3"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rafie-aydin-4a3151210/">
-                        <i class="fab fa-linkedin text-5xl ml-3"></i>
-                    </a>
-                </div>
-            </div>
-            <div>
-
-            </div>
-        </div>
-    </div>
-    <!-- </div> -->
-    <!-- timline section  -->
-    <div id="timeline" class="container mx-auto mt-32 timeline">
-        <div class="uppercast text-left text-center sm:ml-0 md:text-7xl md:mb-20 text-4xl font-bold aos-init aos-animate"
-            data-aos="fade-up"><span class="text-zinc-700">Work</span> Experince</div>
-            <div id="work-ep-md" class="sr-only md:not-sr-only mx-auto ">
-                <div class="relative wrap overflow-hidden h-full time-md ">
-                    <div class="border-2-2 absolute border-opacity-20 border-gray-700 h-full border" style="left: 50%">
-                    </div>
-                    
-                </div>
-                <!--  -->
-            </div>
-            <div id="work-exp-m" class="t-0 md:mt-20 mx-auto flex md:justify-between justify-start  ml-0  ">
-
-
-                <div class="md:sr-only not-sr-only flex justify-center flex-wrap ml-6 mt-12">
-                    <ol class="  relative border-l  border-gray-200 dark:border-gray-700 time-sm">
-                        <!-- <li class="mb-10 ml-6">            
-                        <span class="flex absolute -left-3 justify-center items-center w-6 h-6 bg-zinc-200 rounded-full ring-8 ring-white dark:ring-gray-900 dark:bg-zinc-900">
-                            <svg aria-hidden="true" class="w-3 h-3 text-zinc-600 dark:text-zinc-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
-                        </span>
-                        <h3 class="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">Flowbite Application UI v2.0.0 <span class="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">Latest</span></h3>
-                        <time class="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">Released on January 13th, 2022</time>
-                        <p class="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">Get access to over 20+ pages including a dashboard layout, charts, kanban board, calendar, and pre-order E-commerce &amp; Marketing pages.</p>
-                        <a href="#" class="inline-flex items-center py-2 px-4 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:outline-none focus:ring-gray-200 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700"><svg class="mr-2 w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"></path></svg> Download ZIP</a>
-                    </li> -->
-                        <!-- <li class="mb-10 ml-6 aos-init aos-animate" data-aos="fade-up">
-
-                            <span
-                                class="flex absolute -left-3 justify-center items-center w-6 h-6 bg-zinc-200 rounded-full ring-8 ring-white dark:ring-gray-900 dark:bg-zinc-900">
-                                <svg aria-hidden="true" class="w-3 h-3 text-zinc-600 dark:text-zinc-400" fill="currentColor"
-                                    viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </span>
-                            <h3 class="mb-1 text-lg  font-semibold text-gray-900 dark:text-white">Fresh Graduate </h3>
-                            <time
-                                class="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">Released
-                                on December 7th, 2021</time>
-                            <p class="text-base font-normal text-gray-500 dark:text-gray-400">Fresh gradate From High
-                                School SMK Taruna Bhakti</p>
-                        </li>
-                        <li class="mb-10 ml-6 aos-init aos-animate" data-aos="fade-up">
-                            <span
-                                class="flex absolute -left-3 justify-center items-center w-6 h-6 bg-zinc-200 rounded-full ring-8 ring-white dark:ring-gray-900 dark:bg-zinc-900">
-                                <svg aria-hidden="true" class="w-3 h-3 text-zinc-600 dark:text-zinc-400" fill="currentColor"
-                                    viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </span>
-                            <h3 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">High School Intership
-                            </h3>
-                            <time
-                                class="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">Released
-                                on December 2nd, 2021</time>
-                            <p class="text-base font-normal text-gray-500 dark:text-gray-400">Intership at sekolahanid
-                                for 6 months as Backend developer</p>
-                        </li>
-                        <li class="ml-6 aos-init aos-animate" data-aos="fade-up">
-                            <span
-                                class="flex absolute -left-3 justify-center items-center w-6 h-6 bg-zinc-200 rounded-full ring-8 ring-white dark:ring-gray-900 dark:bg-zinc-900">
-                                <svg aria-hidden="true" class="w-3 h-3 text-zinc-600 dark:text-zinc-400" fill="currentColor"
-                                    viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd"
-                                        d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                        clip-rule="evenodd"></path>
-                                </svg>
-                            </span>
-                            <h3 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">Leader team developer
-                                at high school</h3>
-                            <time
-                                class="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">Released
-                                on December 2nd, 2021</time>
-                            <p class="text-base font-normal text-gray-500 dark:text-gray-400">Be a leader team developer
-                                at project sitakols</p>
-                        </li> -->
-                    </ol>
-                </div>
-
-            </div>
-    </div>
-    <!--  end section -->
-
-    <!-- project section -->
-    <div class="" id="project">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl mx-auto py-20 sm:py-24 lg:py-20 lg:max-w-none">
-                <div class="uppercast text-left text-center sm:ml-0 md:text-7xl text-4xl font-bold uppercase aos-init aos-animate"
-                    data-aos="fade-up"><span class="text-zinc-700">My</span> Projects</div>
-
-                <div class="mt-20 space-y-12 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-x-6 content_project">
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--  end section-->
-    <!-- footer -->
-    <div class="container mx-auto">
-
-        <div
-            class="p-4 w-full text-center bg-white rounded-lg border shadow-md sm:p-8">
-            <h5 class="mb-2 md:text-3xl text-xl font-bold text-gray-900  uppercase aos-init aos-animate"
-                data-aos="fade-up">I Can Work with you !</h5>
-            <p class="mb-5 text-base text-gray-500 sm:text-lg  aos-init aos-animate"
-                data-aos="fade-up">I can Work with you as Backend Developer or Web Developer for right now, Interseted?
+        <div class="mt-8 md:mt-12 pt-6 hairline-t grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <!-- Status Mono Line -->
+          <div class="md:col-span-6 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide text-[var(--muted)]">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p class="m-0">
+              Backend &amp; Full-Stack Engineer — Depok, ID — <span class="text-[var(--ink)] font-medium">Available for work</span>
             </p>
-            <div class="justify-center items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4 aos-init aos-animate"
-                data-aos="fade-up">
-                <a href="mailto:rafie.aydin1@gmail.com?subject=Halo%Rafie"
-                    class="w-full sm:w-auto bg-gray-800 hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-gray-300 text-white rounded-lg inline-flex items-center justify-center px-4 py-2.5">
-                    <!-- <svg class="mr-3 w-7 h-7" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google-play" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"></path></svg> -->
+          </div>
 
-                    <svg class="mr-3 w-7 h-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <div class="text-left">
-
-                        <div class="-mt-1 font-sans text-sm font-semibold">CONTACT ME</div>
-                    </div>
-                </a>
-            </div>
+          <!-- Direct Human Statement -->
+          <div class="md:col-span-6 md:pl-8">
+            <p class="text-lg md:text-2xl leading-snug tracking-tight text-[var(--ink)] max-w-xl">
+              I build reliable backend systems, structured APIs, and internal enterprise applications designed to hold up under everyday operational use.
+            </p>
+          </div>
         </div>
 
-    </div>
-    <!-- footer -->
-    <div class="container mx-auto">
+        <!-- Bottom Hero Baseline + Scroll Cue -->
+        <div class="mt-14 md:mt-20 flex items-center justify-between font-mono text-xs text-[var(--muted)]">
+          <span>-6.4025° S, 106.8186° E</span>
+          <a href="#work" class="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors" data-cursor="Scroll">
+            <span>Scroll to selected work</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <!-- ======================================================================
+         3. STACK MARQUEE
+         ====================================================================== -->
+    <section aria-label="Technical stack ticker" class="hairline-t hairline-b py-5 md:py-7 bg-[var(--surface)]">
+      <div class="marquee-viewport">
+        <div class="marquee-track font-display text-3xl md:text-5xl tracking-tight text-[var(--ink)]">
+          <div class="flex items-center gap-6 md:gap-10 pr-6 md:pr-10">
+            <span>PHP</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Go</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Laravel</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Gin</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Frappe</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>React</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Vue</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Redis</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>SQL</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+            <span>Linux</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl" aria-hidden="true">*</span>
+          </div>
+          <div class="flex items-center gap-6 md:gap-10 pr-6 md:pr-10" aria-hidden="true">
+            <span>PHP</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Go</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Laravel</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Gin</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Frappe</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>React</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Vue</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Redis</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>SQL</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+            <span>Linux</span><span class="text-[var(--accent)] font-mono text-xl md:text-2xl">*</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <footer class="p-4 bg-white rounded-lg shadow md:px-6 md:py-8">
-            <div class="sm:flex sm:items-center sm:justify-between">
-                <a href="/" class="flex items-center mb-4 sm:mb-0">
-                    <img src="./Assets/logo2.jpeg" class="mr-3 h-8" alt="Flowbite Logo">
-                    <span class="self-center text-2xl font-semibold whitespace-nowrap ">Rafie
-                        Aydin</span>
-                </a>
-                <ul class="flex flex-wrap items-center mb-6 text-sm text-gray-500 sm:mb-0 ">
-                    <li>
-                        <a href="mailto:rafie.aydin1@gmail.com?subject=Halo%Rafie"
-                            class="mr-4 hover:underline md:mr-6 ">Gmail</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/Rafieaydin" class="mr-4 hover:underline md:mr-6 ">Github</a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/rafie-aydin-4a3151210/"
-                            class="mr-4 hover:underline md:mr-6">Linkedin</a>
-                    </li>
-                    <li>
-                        <a href="https://www.facebook.com/yuhnpa" class="mr-4 hover:underline md:mr-6 ">Facebook</a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/dep.loop" class="hover:underline">Instagram</a>
-                    </li>
-                </ul>
+    <!-- ======================================================================
+         4. SELECTED WORK (Numbered Editorial List + Cursor Follow SVG Preview + Accordion)
+         ====================================================================== -->
+    <section id="work" aria-labelledby="work-heading" class="py-16 md:py-28" data-reveal-section>
+      <div class="container-editorial">
+        <div class="flex items-baseline justify-between pb-6 hairline-b">
+          <h2 id="work-heading" class="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+            (01) Selected Work
+          </h2>
+          <span class="font-mono text-xs text-[var(--muted)]">2022 — 2026</span>
+        </div>
+
+        <ol class="m-0 p-0 list-none">
+          <!-- Item 01 -->
+          <li class="work-row hairline-b" data-preview="01">
+            <button type="button"
+                    class="work-trigger w-full py-7 md:py-10 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-4 cursor-pointer"
+                    aria-expanded="false"
+                    aria-controls="work-panel-01"
+                    data-cursor="View">
+              <div class="flex items-baseline gap-4 md:gap-8">
+                <span class="work-index font-mono text-xs md:text-sm text-[var(--muted)] transition-colors">01</span>
+                <span class="work-title font-display text-3xl sm:text-5xl md:text-6xl tracking-tight text-[var(--ink)] transition-colors">
+                  HRMS Customization (Frappe)
+                </span>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-6 pl-7 md:pl-0 font-mono text-xs text-[var(--muted)]">
+                <span>Frappe · Python · MariaDB</span>
+                <span class="text-[var(--ink)]">2025</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                  <path class="work-plus-v" d="M8 3v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="work-panel-01" class="work-accordion" data-open="false">
+              <div class="work-accordion-inner">
+                <div class="pb-8 pl-7 md:pl-14 pr-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                  <p class="md:col-span-8 text-base md:text-lg leading-relaxed text-[var(--muted)]">
+                    Extended open-source Frappe HRMS with Employee, Department, and Org Chart modules at PT Pos Indonesia to match internal organizational structure and reporting hierarchies.
+                  </p>
+                  <div class="md:col-span-4 flex flex-col items-start md:items-end justify-between gap-3 font-mono text-xs">
+                    <span class="text-[var(--muted)]">PT Pos Indonesia · Culture Management Division</span>
+                    <span class="text-[var(--ink)]">Internal enterprise deployment</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <hr class="my-6 border-white-200 sm:mx-auto  lg:my-8">
-            <span class="block text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2022 <a
-                    href="https://flowbite.com/" class="hover:underline">Rafie aydin</a>. All Rights Reserved.
-            </span>
-        </footer>
-    </div>
-    <!-- end footer -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" ></script>
-    <script>
-        AOS.init();
-    </script>
-    <script  type="module" src="./Assets/js/index.js"></script>
-</body>
+          </li>
 
+          <!-- Item 02 -->
+          <li class="work-row hairline-b" data-preview="02">
+            <button type="button"
+                    class="work-trigger w-full py-7 md:py-10 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-4 cursor-pointer"
+                    aria-expanded="false"
+                    aria-controls="work-panel-02"
+                    data-cursor="View">
+              <div class="flex items-baseline gap-4 md:gap-8">
+                <span class="work-index font-mono text-xs md:text-sm text-[var(--muted)] transition-colors">02</span>
+                <span class="work-title font-display text-3xl sm:text-5xl md:text-6xl tracking-tight text-[var(--ink)] transition-colors">
+                  Sekolahan ID
+                </span>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-6 pl-7 md:pl-0 font-mono text-xs text-[var(--muted)]">
+                <span>Laravel · PHP · MySQL · REST</span>
+                <span class="text-[var(--ink)]">2022</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                  <path class="work-plus-v" d="M8 3v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="work-panel-02" class="work-accordion" data-open="false">
+              <div class="work-accordion-inner">
+                <div class="pb-8 pl-7 md:pl-14 pr-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                  <p class="md:col-span-8 text-base md:text-lg leading-relaxed text-[var(--muted)]">
+                    Built backend services and RESTful endpoints in Laravel for a job-seeker and local UMKM platform in Cimahi, handling data models and server-side workflows.
+                  </p>
+                  <div class="md:col-span-4 flex flex-wrap md:flex-col items-start md:items-end justify-end gap-3 font-mono text-xs">
+                    <a href="http://umkmcimahi.com/" target="_blank" rel="noopener noreferrer"
+                       data-cursor="Open"
+                       class="inline-flex items-center gap-1.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors">
+                      <span>UMKM Cimahi</span>
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                      </svg>
+                    </a>
+                    <a href="https://github.com/Rafieaydin" target="_blank" rel="noopener noreferrer"
+                       data-cursor="Open"
+                       class="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
+                      <span>GitHub Profile</span>
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Item 03 -->
+          <li class="work-row hairline-b" data-preview="03">
+            <button type="button"
+                    class="work-trigger w-full py-7 md:py-10 text-left flex flex-col md:flex-row md:items-baseline justify-between gap-4 cursor-pointer"
+                    aria-expanded="false"
+                    aria-controls="work-panel-03"
+                    data-cursor="View">
+              <div class="flex items-baseline gap-4 md:gap-8">
+                <span class="work-index font-mono text-xs md:text-sm text-[var(--muted)] transition-colors">03</span>
+                <span class="work-title font-display text-3xl sm:text-5xl md:text-6xl tracking-tight text-[var(--ink)] transition-colors">
+                  Interactive GitHub README
+                </span>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-6 pl-7 md:pl-0 font-mono text-xs text-[var(--muted)]">
+                <span>GitHub Actions · Automation</span>
+                <span class="text-[var(--ink)]">2026</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                  <path class="work-plus-v" d="M8 3v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="work-panel-03" class="work-accordion" data-open="false">
+              <div class="work-accordion-inner">
+                <div class="pb-8 pl-7 md:pl-14 pr-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                  <p class="md:col-span-8 text-base md:text-lg leading-relaxed text-[var(--muted)]">
+                    A custom interactive developer profile driven by scheduled GitHub Actions workflows that automate profile state updates and repository highlights.
+                  </p>
+                  <div class="md:col-span-4 flex flex-col items-start md:items-end justify-end gap-3 font-mono text-xs">
+                    <a href="https://github.com/Rafieaydin" target="_blank" rel="noopener noreferrer"
+                       data-cursor="Open"
+                       class="inline-flex items-center gap-1.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors">
+                      <span>View on GitHub</span>
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5 11.5 4.5m0 0H5.75m5.75 0v5.75" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Floating Cursor-Follow Pure CSS/SVG Architectural Previews -->
+      <div id="work-preview-layer" class="work-preview-layer" aria-hidden="true">
+        <!-- Preview 01: Frappe HRMS Org Chart Schematic -->
+        <div class="work-preview-card" data-preview-id="01">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] pb-2 mb-3 hairline-b">
+            <span>SPEC // 01</span>
+            <span>FRAPPE DOCTYPE</span>
+          </div>
+          <svg viewBox="0 0 260 130" class="w-full h-auto" fill="none">
+            <rect x="82" y="8" width="96" height="24" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <text x="130" y="23" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">Employee</text>
+            <path d="M130 32v18M55 50h150M55 50v18M130 50v18M205 50v18" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+            <rect x="14" y="68" width="82" height="24" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <text x="55" y="83" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="8.5">Department</text>
+            <rect x="102" y="68" width="56" height="24" rx="2" stroke="#FF4A1C" stroke-width="1.4"/>
+            <text x="130" y="83" text-anchor="middle" fill="#FF4A1C" font-family="Geist Mono, monospace" font-size="8.5">OrgChart</text>
+            <rect x="166" y="68" width="80" height="24" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <text x="206" y="83" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="8.5">MariaDB</text>
+            <text x="14" y="118" fill="currentColor" fill-opacity="0.55" font-family="Geist Mono, monospace" font-size="8">PT POS INDONESIA · 2025</text>
+          </svg>
+        </div>
+
+        <!-- Preview 02: Laravel REST Schema Schematic -->
+        <div class="work-preview-card" data-preview-id="02">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] pb-2 mb-3 hairline-b">
+            <span>SPEC // 02</span>
+            <span>LARAVEL REST</span>
+          </div>
+          <svg viewBox="0 0 260 130" class="w-full h-auto" fill="none">
+            <rect x="8" y="12" width="244" height="26" rx="2" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="18" y="29" fill="#FF4A1C" font-family="Geist Mono, monospace" font-size="9">GET</text>
+            <text x="48" y="29" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">/api/v1/jobs · 200 OK</text>
+            <rect x="8" y="48" width="244" height="26" rx="2" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+            <text x="18" y="65" fill="#FF4A1C" font-family="Geist Mono, monospace" font-size="9">POST</text>
+            <text x="52" y="65" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">/api/v1/umkm/directory</text>
+            <path d="M18 92h224" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+            <text x="18" y="114" fill="currentColor" fill-opacity="0.6" font-family="Geist Mono, monospace" font-size="8">CIMAHI PLATFORM · MYSQL · 2022</text>
+          </svg>
+        </div>
+
+        <!-- Preview 03: GitHub Actions Pipeline Schematic -->
+        <div class="work-preview-card" data-preview-id="03">
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] pb-2 mb-3 hairline-b">
+            <span>SPEC // 03</span>
+            <span>WORKFLOW DAG</span>
+          </div>
+          <svg viewBox="0 0 260 130" class="w-full h-auto" fill="none">
+            <rect x="10" y="34" width="66" height="32" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <text x="43" y="53" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="8.5">schedule</text>
+            <path d="M76 50h22" stroke="#FF4A1C" stroke-width="1.4"/>
+            <rect x="98" y="34" width="66" height="32" rx="2" stroke="#FF4A1C" stroke-width="1.4"/>
+            <text x="131" y="53" text-anchor="middle" fill="#FF4A1C" font-family="Geist Mono, monospace" font-size="8.5">runner</text>
+            <path d="M164 50h22" stroke="#FF4A1C" stroke-width="1.4"/>
+            <rect x="186" y="34" width="64" height="32" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <text x="218" y="53" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="8.5">README</text>
+            <text x="10" y="110" fill="currentColor" fill-opacity="0.6" font-family="Geist Mono, monospace" font-size="8">GITHUB ACTIONS · 2026</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ABOUT (Asymmetric Intro with Real DOM Word Reveal + Hairline Bento Grid)
+         ====================================================================== -->
+    <section id="about" aria-labelledby="about-heading" class="py-16 md:py-28 hairline-t" data-reveal-section>
+      <div class="container-editorial">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          <div class="md:col-span-4">
+            <h2 id="about-heading" class="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+              (About)
+            </h2>
+          </div>
+          <div class="md:col-span-8">
+            <p id="about-reveal" class="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.12] tracking-tight text-[var(--ink)]">
+              I am a Software Engineering graduate from Telkom University focused on backend architecture and practical full-stack systems. Most of my work lives in PHP, Laravel, Go, and SQL, alongside customizing Frappe Framework modules and connecting clean React or Vue interfaces. I care about readable codebases, clear data boundaries, and software that teams can maintain long after handoff.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento-Style Hairline Grid (varied spans, 1px borders, no drop shadows) -->
+        <div class="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-12 hairline-t hairline-l">
+          <!-- Stack Tile (7 cols) -->
+          <div class="md:col-span-7 p-6 md:p-8 hairline-r hairline-b bg-[var(--bg)]">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-6">
+              Stack
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <h3 class="font-mono text-xs text-[var(--ink)] mb-2.5">Backend</h3>
+                <ul class="space-y-1 text-sm text-[var(--muted)]">
+                  <li>PHP (main)</li>
+                  <li>Go · Gin</li>
+                  <li>Laravel</li>
+                  <li>Frappe Framework</li>
+                  <li>SQL · Redis</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-mono text-xs text-[var(--ink)] mb-2.5">Frontend</h3>
+                <ul class="space-y-1 text-sm text-[var(--muted)]">
+                  <li>JavaScript</li>
+                  <li>ReactJS</li>
+                  <li>VueJS</li>
+                  <li>React Native</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-mono text-xs text-[var(--ink)] mb-2.5">Tools</h3>
+                <ul class="space-y-1 text-sm text-[var(--muted)]">
+                  <li>Linux (basic)</li>
+                  <li>Git &amp; GitHub Actions</li>
+                  <li>REST APIs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Tile (5 cols) -->
+          <div class="md:col-span-5 p-6 md:p-8 hairline-r hairline-b bg-[var(--surface)] flex flex-col justify-between gap-8">
+            <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+              <span>Location</span>
+              <span>ID // W. JAVA</span>
+            </div>
+            <div>
+              <p class="font-display text-3xl md:text-4xl text-[var(--ink)]">Depok, Indonesia</p>
+              <p class="font-mono text-xs text-[var(--muted)] mt-2">-6.40, 106.82</p>
+            </div>
+          </div>
+
+          <!-- Education Tile (7 cols) -->
+          <div class="md:col-span-7 p-6 md:p-8 hairline-r hairline-b bg-[var(--surface)] flex flex-col justify-between gap-6">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+              Education
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <p class="font-display text-2xl md:text-3xl text-[var(--ink)]">
+                Software Engineering, Telkom University
+              </p>
+              <span class="font-mono text-xs text-[var(--muted)]">2022–2026</span>
+            </div>
+          </div>
+
+          <!-- Currently Tile (5 cols) — exact copy only -->
+          <div class="md:col-span-5 p-6 md:p-8 hairline-r hairline-b bg-[var(--bg)] flex flex-col justify-between gap-6">
+            <div class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Currently</span>
+            </div>
+            <p class="font-display text-2xl md:text-3xl text-[var(--ink)]">
+              Open to backend &amp; full-stack roles
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. EXPERIENCE (Sticky Left Column + Scrolling Right Column)
+         ====================================================================== -->
+    <section id="experience" aria-labelledby="experience-heading" class="py-16 md:py-28 hairline-t" data-reveal-section>
+      <div class="container-editorial grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+        <!-- Sticky Left -->
+        <div class="md:col-span-4">
+          <div class="md:sticky md:top-24">
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted)] mb-3">
+              (02) History
+            </p>
+            <h2 id="experience-heading" class="font-display text-5xl md:text-6xl tracking-tight text-[var(--ink)]">
+              Experience
+            </h2>
+          </div>
+        </div>
+
+        <!-- Scrolling Right -->
+        <div class="md:col-span-8 divide-y divide-[var(--border)] hairline-t hairline-b">
+          <!-- Entry 1 -->
+          <article class="py-8 md:py-10">
+            <div class="font-mono text-xs text-[var(--muted)] mb-2">Oct 2025 – Mar 2026</div>
+            <h3 class="font-display text-3xl md:text-4xl text-[var(--ink)]">Web Development Intern</h3>
+            <p class="text-sm font-medium text-[var(--ink)] mt-1">
+              PT Pos Indonesia <span class="text-[var(--muted)] font-normal">(Culture Management Division)</span>
+            </p>
+            <ul class="mt-4 space-y-2 text-sm md:text-base text-[var(--muted)] list-disc pl-5">
+              <li>Customized Frappe HRMS modules covering Employee, Department, and Org Chart workflows for internal operations.</li>
+              <li>Collaborated with the Culture Management Division in Agile Scrum sprints.</li>
+              <li>Used the implemented HRMS work as the basis of an undergraduate thesis evaluating code quality under ISO/IEC 25010.</li>
+            </ul>
+          </article>
+
+          <!-- Entry 2 -->
+          <article class="py-8 md:py-10">
+            <div class="font-mono text-xs text-[var(--muted)] mb-2">Jun – Aug 2025</div>
+            <h3 class="font-display text-3xl md:text-4xl text-[var(--ink)]">Backend Developer Intern</h3>
+            <p class="text-sm font-medium text-[var(--ink)] mt-1">Humic Centric Engineering</p>
+            <ul class="mt-4 space-y-2 text-sm md:text-base text-[var(--muted)] list-disc pl-5">
+              <li>Built Laravel backend functionality paired with a React frontend.</li>
+              <li>Implemented server-side endpoints and database handling supporting case management services.</li>
+            </ul>
+          </article>
+
+          <!-- Entry 3 -->
+          <article class="py-8 md:py-10">
+            <div class="font-mono text-xs text-[var(--muted)] mb-2">Jan – Jun 2022</div>
+            <h3 class="font-display text-3xl md:text-4xl text-[var(--ink)]">Backend Developer</h3>
+            <p class="text-sm font-medium text-[var(--ink)] mt-1">Sekolahan ID</p>
+            <ul class="mt-4 space-y-2 text-sm md:text-base text-[var(--muted)] list-disc pl-5">
+              <li>Built Laravel backend services for a job-seeker and UMKM platform in Cimahi.</li>
+              <li>Developed REST APIs and MySQL schemas supporting local business listings and job workflows.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT & FOOTER
+         ====================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" class="pt-16 pb-12 md:pt-28 md:pb-16 hairline-t" data-reveal-section>
+      <div class="container-editorial">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h2 id="contact-heading" class="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+            (Contact) Get in touch
+          </h2>
+          <a href="CV_ID.pdf" download
+             data-magnetic
+             data-cursor="CV"
+             class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3.5 py-2 hairline-all rounded-[2px] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+            <span>Download CV</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v8.25m0 0L4.5 7.25M8 10.75l3.5-3.5M3 13.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="py-6 md:py-10">
+          <a href="mailto:rafie.aydin1@gmail.com"
+             class="contact-email-link text-[var(--ink)]"
+             data-cursor="Mail">
+            rafie.aydin1@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hairline-t py-8">
+    <div class="container-editorial flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[var(--muted)]">
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="https://github.com/Rafieaydin" target="_blank" rel="noopener noreferrer" data-cursor="Open" class="hover:text-[var(--accent)] transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/rafieaydin" target="_blank" rel="noopener noreferrer" data-cursor="Open" class="hover:text-[var(--accent)] transition-colors">LinkedIn</a>
+        <a href="CV_ID.pdf" download data-cursor="CV" class="hover:text-[var(--accent)] transition-colors">Download CV</a>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a id="back-to-top" href="#top" data-magnetic data-cursor="Top" class="inline-flex items-center gap-1.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors">
+          <span>Back to top</span>
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3m0 0L4.5 6.5M8 3l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+          </svg>
+        </a>
+        <span>&copy; <span id="current-year">2026</span> Rafie Aydin Ihsan</span>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
