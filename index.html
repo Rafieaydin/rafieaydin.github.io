@@ -1101,7 +1101,7 @@
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
-          hour12: false
+          hourCycle: 'h23'
         });
 
         function tick() {
@@ -1166,8 +1166,8 @@
             btn.setAttribute('aria-expanded', next ? 'true' : 'false');
             if (panel) panel.setAttribute('data-open', next ? 'true' : 'false');
 
-            if (typeof ScrollTrigger !== 'undefined') {
-              setTimeout(function () { ScrollTrigger.refresh(); }, 450);
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+              setTimeout(function () { ScrollTrigger.refresh(); }, 620);
             }
           });
         });
@@ -1184,28 +1184,44 @@
         var targetX = -100, targetY = -100;
         var currentX = -100, currentY = -100;
         var visible = false;
+        var rafId = null;
+
+        function applyTransform() {
+          cursor.style.transform = 'translate3d(' + currentX.toFixed(2) + 'px,' + currentY.toFixed(2) + 'px,0) translate(-50%, -50%)';
+        }
+
+        function render() {
+          rafId = null;
+          currentX += (targetX - currentX) * 0.22;
+          currentY += (targetY - currentY) * 0.22;
+          applyTransform();
+          if (visible && (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1)) {
+            rafId = requestAnimationFrame(render);
+          }
+        }
+
+        function hideCursor() {
+          visible = false;
+          cursor.style.opacity = '0';
+        }
 
         document.addEventListener('pointermove', function (e) {
           targetX = e.clientX;
           targetY = e.clientY;
           if (!visible) {
             visible = true;
+            currentX = targetX;
+            currentY = targetY;
+            applyTransform();
             cursor.style.opacity = '1';
+          }
+          if (!rafId) {
+            rafId = requestAnimationFrame(render);
           }
         }, { passive: true });
 
-        document.addEventListener('pointerleave', function () {
-          visible = false;
-          cursor.style.opacity = '0';
-        });
-
-        function render() {
-          currentX += (targetX - currentX) * 0.22;
-          currentY += (targetY - currentY) * 0.22;
-          cursor.style.transform = 'translate3d(' + (currentX - cursor.offsetWidth / 2) + 'px,' + (currentY - cursor.offsetHeight / 2) + 'px,0)';
-          requestAnimationFrame(render);
-        }
-        requestAnimationFrame(render);
+        document.addEventListener('pointerleave', hideCursor);
+        document.documentElement.addEventListener('mouseleave', hideCursor);
 
         var targets = document.querySelectorAll('[data-cursor]');
         targets.forEach(function (el) {
@@ -1235,31 +1251,51 @@
         var rows = document.querySelectorAll('.work-row[data-preview]');
         var activeId = null;
         var px = 0, py = 0, cx = 0, cy = 0;
+        var rafId = null;
 
-        document.addEventListener('pointermove', function (e) {
-          px = Math.min(e.clientX + 24, window.innerWidth - 330);
-          py = Math.max(16, Math.min(e.clientY - 60, window.innerHeight - 180));
-        }, { passive: true });
+        function clampCoords(e) {
+          return {
+            x: Math.min(e.clientX + 24, window.innerWidth - 330),
+            y: Math.max(16, Math.min(e.clientY - 60, window.innerHeight - 180))
+          };
+        }
 
         function loop() {
-          if (activeId) {
-            cx += (px - cx) * 0.18;
-            cy += (py - cy) * 0.18;
-            layer.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) scale(1)';
+          rafId = null;
+          if (!activeId) return;
+          cx += (px - cx) * 0.18;
+          cy += (py - cy) * 0.18;
+          layer.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) scale(1)';
+          if (activeId && (Math.abs(px - cx) > 0.2 || Math.abs(py - cy) > 0.2)) {
+            rafId = requestAnimationFrame(loop);
           }
-          requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
+
+        document.addEventListener('pointermove', function (e) {
+          var pos = clampCoords(e);
+          px = pos.x;
+          py = pos.y;
+          if (activeId && !rafId) {
+            rafId = requestAnimationFrame(loop);
+          }
+        }, { passive: true });
 
         rows.forEach(function (row) {
           row.addEventListener('pointerenter', function (e) {
             activeId = row.getAttribute('data-preview');
-            cx = Math.min(e.clientX + 24, window.innerWidth - 330);
-            cy = Math.max(16, Math.min(e.clientY - 60, window.innerHeight - 180));
+            var pos = clampCoords(e);
+            cx = pos.x;
+            cy = pos.y;
+            px = cx;
+            py = cy;
             cards.forEach(function (card) {
               card.classList.toggle('is-visible', card.getAttribute('data-preview-id') === activeId);
             });
+            layer.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) scale(1)';
             layer.classList.add('is-active');
+            if (!rafId) {
+              rafId = requestAnimationFrame(loop);
+            }
           });
 
           row.addEventListener('pointerleave', function () {
@@ -1309,7 +1345,12 @@
               var target = document.querySelector(id);
               if (!target) return;
               e.preventDefault();
-              lenis.scrollTo(target, { offset: -72 });
+              var isSkip = anchor.classList.contains('skip-link');
+              lenis.scrollTo(target, { offset: isSkip ? 0 : -72 });
+              if (isSkip || target.matches('#main, [tabindex], input, button, a, select, textarea')) {
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+              }
             });
           });
         }
