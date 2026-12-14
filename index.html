@@ -1048,5 +1048,346 @@
       </div>
     </div>
   </footer>
+
+  <!-- Motion Libraries (deferred; graceful fallback if offline/blocked) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* ------------------------------------------------------------------
+         1. Theme Toggle (persists in localStorage + updates theme-color)
+         ------------------------------------------------------------------ */
+      function initThemeToggle() {
+        var btn = document.getElementById('theme-toggle');
+        var meta = document.getElementById('theme-color-meta');
+        if (!btn) return;
+
+        function syncState() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          if (meta) meta.setAttribute('content', isDark ? '#0B0B0D' : '#FAFAFA');
+        }
+
+        syncState();
+        btn.addEventListener('click', function () {
+          var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (currentlyDark) {
+            document.documentElement.removeAttribute('data-theme');
+            try { localStorage.setItem('theme', 'light'); } catch (e) {}
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+          }
+          syncState();
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         2. Live Jakarta Clock (WIB, ticks every second)
+         ------------------------------------------------------------------ */
+      function initJakartaClock() {
+        var el = document.getElementById('wib-clock');
+        if (!el) return;
+
+        var formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+
+        function tick() {
+          var now = new Date();
+          var timeStr = formatter.format(now);
+          el.textContent = timeStr + ' WIB';
+          el.setAttribute('datetime', now.toISOString());
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      /* ------------------------------------------------------------------
+         3. Dynamic Copyright Year
+         ------------------------------------------------------------------ */
+      function initCopyrightYear() {
+        var el = document.getElementById('current-year');
+        if (el) el.textContent = String(new Date().getFullYear());
+      }
+
+      /* ------------------------------------------------------------------
+         4. About Paragraph: Real DOM Text Split into Word Spans
+         ------------------------------------------------------------------ */
+      function initAboutWordSplit() {
+        var p = document.getElementById('about-reveal');
+        if (!p || reducedMotion) return [];
+
+        var raw = (p.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!raw) return [];
+
+        var words = raw.split(' ');
+        p.textContent = '';
+        var spans = [];
+
+        words.forEach(function (word, idx) {
+          var span = document.createElement('span');
+          span.className = 'about-word';
+          span.textContent = word;
+          p.appendChild(span);
+          spans.push(span);
+          if (idx < words.length - 1) {
+            p.appendChild(document.createTextNode(' '));
+          }
+        });
+
+        return spans;
+      }
+
+      /* ------------------------------------------------------------------
+         5. Selected Work Accordions
+         ------------------------------------------------------------------ */
+      function initAccordions() {
+        var triggers = document.querySelectorAll('.work-trigger');
+        triggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            var panelId = btn.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            var next = !expanded;
+
+            btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+            if (panel) panel.setAttribute('data-open', next ? 'true' : 'false');
+
+            if (typeof ScrollTrigger !== 'undefined') {
+              setTimeout(function () { ScrollTrigger.refresh(); }, 450);
+            }
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         6. Custom Cursor (fine pointer & no reduced motion)
+         ------------------------------------------------------------------ */
+      function initCustomCursor() {
+        var cursor = document.getElementById('custom-cursor');
+        var labelEl = document.getElementById('custom-cursor-label');
+        if (!cursor || !labelEl || !finePointer || reducedMotion) return;
+
+        var targetX = -100, targetY = -100;
+        var currentX = -100, currentY = -100;
+        var visible = false;
+
+        document.addEventListener('pointermove', function (e) {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!visible) {
+            visible = true;
+            cursor.style.opacity = '1';
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          visible = false;
+          cursor.style.opacity = '0';
+        });
+
+        function render() {
+          currentX += (targetX - currentX) * 0.22;
+          currentY += (targetY - currentY) * 0.22;
+          cursor.style.transform = 'translate3d(' + (currentX - cursor.offsetWidth / 2) + 'px,' + (currentY - cursor.offsetHeight / 2) + 'px,0)';
+          requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+
+        var targets = document.querySelectorAll('[data-cursor]');
+        targets.forEach(function (el) {
+          el.addEventListener('pointerenter', function () {
+            var text = el.getAttribute('data-cursor');
+            if (!text) return;
+            labelEl.textContent = text;
+            labelEl.classList.remove('sr-only');
+            cursor.classList.add('is-labeled');
+          });
+          el.addEventListener('pointerleave', function () {
+            labelEl.textContent = '';
+            labelEl.classList.add('sr-only');
+            cursor.classList.remove('is-labeled');
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         7. Selected Work Cursor-Follow Preview Panel
+         ------------------------------------------------------------------ */
+      function initWorkPreview() {
+        var layer = document.getElementById('work-preview-layer');
+        if (!layer || !finePointer || reducedMotion) return;
+
+        var cards = layer.querySelectorAll('.work-preview-card');
+        var rows = document.querySelectorAll('.work-row[data-preview]');
+        var activeId = null;
+        var px = 0, py = 0, cx = 0, cy = 0;
+
+        document.addEventListener('pointermove', function (e) {
+          px = Math.min(e.clientX + 24, window.innerWidth - 330);
+          py = Math.max(16, Math.min(e.clientY - 60, window.innerHeight - 180));
+        }, { passive: true });
+
+        function loop() {
+          if (activeId) {
+            cx += (px - cx) * 0.18;
+            cy += (py - cy) * 0.18;
+            layer.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) scale(1)';
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        rows.forEach(function (row) {
+          row.addEventListener('pointerenter', function (e) {
+            activeId = row.getAttribute('data-preview');
+            cx = Math.min(e.clientX + 24, window.innerWidth - 330);
+            cy = Math.max(16, Math.min(e.clientY - 60, window.innerHeight - 180));
+            cards.forEach(function (card) {
+              card.classList.toggle('is-visible', card.getAttribute('data-preview-id') === activeId);
+            });
+            layer.classList.add('is-active');
+          });
+
+          row.addEventListener('pointerleave', function () {
+            activeId = null;
+            layer.classList.remove('is-active');
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         8. Subtle Magnetic Controls (fine pointer & no reduced motion)
+         ------------------------------------------------------------------ */
+      function initMagnetic() {
+        if (!finePointer || reducedMotion) return;
+        var items = document.querySelectorAll('[data-magnetic]');
+        items.forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            var rect = el.getBoundingClientRect();
+            var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+            var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+            el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+          });
+          el.addEventListener('pointerleave', function () {
+            el.style.transform = 'translate3d(0,0,0)';
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         9. Lenis Smooth Scroll + GSAP / ScrollTrigger + IO Fallbacks
+         ------------------------------------------------------------------ */
+      function initScrollAndMotion(wordSpans) {
+        if (reducedMotion) return;
+
+        var lenis = null;
+        if (typeof Lenis !== 'undefined') {
+          lenis = new Lenis({
+            duration: 1.05,
+            easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            smoothWheel: true
+          });
+
+          document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+              var id = anchor.getAttribute('href');
+              if (!id || id === '#') return;
+              var target = document.querySelector(id);
+              if (!target) return;
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -72 });
+            });
+          });
+        }
+
+        var hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+        if (hasGSAP) {
+          gsap.registerPlugin(ScrollTrigger);
+
+          if (lenis) {
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+          }
+
+          /* Hero Line Reveal */
+          gsap.from('.reveal-inner', {
+            yPercent: 105,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          });
+
+          /* Section Entrances */
+          gsap.utils.toArray('[data-reveal-section]').forEach(function (sec) {
+            gsap.from(sec, {
+              y: 24,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: sec,
+                start: 'top 86%',
+                once: true
+              }
+            });
+          });
+
+          /* About Word-by-Word Opacity Scrub */
+          if (wordSpans && wordSpans.length) {
+            gsap.to(wordSpans, {
+              opacity: 1,
+              stagger: 0.04,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#about-reveal',
+                start: 'top 82%',
+                end: 'bottom 48%',
+                scrub: 0.5
+              }
+            });
+          }
+        } else {
+          /* Native Fallback when GSAP CDN is unavailable */
+          if (lenis) {
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+          }
+          if (wordSpans && wordSpans.length) {
+            wordSpans.forEach(function (s) { s.style.opacity = '1'; });
+          }
+        }
+      }
+
+      /* Execute Runtime Modules */
+      initThemeToggle();
+      initJakartaClock();
+      initCopyrightYear();
+      var wordSpans = initAboutWordSplit();
+      initAccordions();
+      initCustomCursor();
+      initWorkPreview();
+      initMagnetic();
+      initScrollAndMotion(wordSpans);
+    });
+  </script>
 </body>
 </html>
