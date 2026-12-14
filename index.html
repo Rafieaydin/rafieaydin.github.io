@@ -329,7 +329,7 @@
       display: none;
     }
 
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
       .work-preview-layer {
         display: block;
       }
@@ -423,7 +423,7 @@
         opacity 200ms ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
       .custom-cursor {
         display: inline-flex;
       }
@@ -550,7 +550,7 @@
       </div>
 
       <!-- Mobile Horizontal Nav Strip (hamburger-free) -->
-      <nav aria-label="Mobile navigation" class="md:hidden nav-strip flex items-center gap-5 overflow-x-auto pt-2.5 mt-2.5 hairline-t text-xs font-mono uppercase tracking-wider whitespace-nowrap">
+      <nav aria-label="Mobile navigation" class="md:hidden nav-strip flex items-center flex-wrap gap-x-4 gap-y-1.5 pt-2.5 mt-2.5 hairline-t text-xs font-mono uppercase tracking-wide">
         <a href="#work" class="py-1 hover:text-[var(--accent)]">Work</a>
         <a href="#about" class="py-1 hover:text-[var(--accent)]">About</a>
         <a href="#experience" class="py-1 hover:text-[var(--accent)]">Experience</a>
@@ -589,9 +589,9 @@
         </div>
 
         <!-- Bottom Hero Baseline + Scroll Cue -->
-        <div class="mt-14 md:mt-20 flex items-center justify-between font-mono text-xs text-[var(--muted)]">
-          <span>-6.4025° S, 106.8186° E</span>
-          <a href="#work" class="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors" data-cursor="Scroll">
+        <div class="mt-14 md:mt-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-[var(--muted)]">
+          <span class="whitespace-nowrap">-6.40° S, 106.82° E</span>
+          <a href="#work" class="inline-flex items-center gap-2 whitespace-nowrap hover:text-[var(--accent)] transition-colors" data-cursor="Scroll">
             <span>Scroll to selected work</span>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
@@ -1059,7 +1059,7 @@
       'use strict';
 
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)').matches;
 
       /* ------------------------------------------------------------------
          1. Theme Toggle (persists in localStorage + updates theme-color)
